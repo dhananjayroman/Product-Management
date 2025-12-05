@@ -1,0 +1,244 @@
+/* ======================================================
+   Flipkart-style theme
+   - Primary blue: #2874f0
+   - Accent yellow: #ffce00
+   - Clean product grid, badges, offer text, CTA buttons
+====================================================== */
+
+/* Theme tokens */
+:root{
+  --fk-blue: #2874f0;
+  --fk-yellow: #ffce00;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --page-bg: #f1f3f6; /* subtle grey */
+  --radius: 10px;
+  --shadow: 0 8px 28px rgba(15,23,42,0.06);
+}
+
+/* Page background (apply to body or container) */
+body, .app {
+  background: var(--page-bg);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+}
+
+/* ======= Header / search feel (optional) ======= */
+.fk-header {
+  background: linear-gradient(90deg, rgba(40,116,240,0.08), rgba(40,116,240,0.02));
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(2,6,23,0.04);
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+.fk-logo {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-weight:800;
+  color:var(--fk-blue);
+  font-size:20px;
+}
+.fk-logo .dot {
+  width:10px;height:10px;border-radius:50%;background:var(--fk-yellow);
+  box-shadow:0 2px 0 rgba(0,0,0,0.06);
+}
+
+/* Search box (if used) */
+.fk-search {
+  flex:1;
+  max-width:640px;
+}
+.fk-search input {
+  width:100%;
+  padding:10px 14px;
+  border-radius:6px;
+  border:1px solid #e6edf8;
+  box-shadow: 0 2px 8px rgba(40,116,240,0.03) inset;
+}
+
+/* ======= Product grid (Flipkart-like cards) ======= */
+.grid {
+  display:grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap:18px;
+  margin-top:12px;
+  padding: 18px;
+}
+
+@media (min-width:700px) { .grid { grid-template-columns: repeat(2,1fr); } }
+@media (min-width:1080px) { .grid { grid-template-columns: repeat(3,1fr); } }
+@media (min-width:1360px) { .grid { grid-template-columns: repeat(4,1fr); } }
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 14px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+  border: 1px solid rgba(2,6,23,0.03);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(2,6,23,0.08);
+}
+
+/* Image block like Flipkart */
+.card .img-wrap {
+  width:170px;
+  height:170px;
+  border-radius:8px;
+  background: linear-gradient(180deg,#fff,#f8fafc);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  overflow:hidden;
+}
+.card img { max-width:100%; max-height:100%; object-fit:contain; }
+
+/* Body */
+.card-body { flex:1; display:flex; flex-direction:column; gap:8px; }
+
+/* Title */
+.card-body h3 {
+  font-size:16px;
+  margin:0;
+  font-weight:700;
+  color:#111827;
+}
+
+/* Ratings / offers row */
+.row-meta { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.fk-rating {
+  background: #0bbf5a;
+  color: white;
+  padding:4px 8px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:13px;
+}
+.fk-offer {
+  color: #d97706;
+  font-size:13px;
+  font-weight:600;
+}
+
+/* Price block similar to Flipkart */
+.price-block {
+  display:flex;
+  gap:12px;
+  align-items:baseline;
+  margin-top:4px;
+}
+.price-now { font-size:20px; font-weight:800; color:#111827; }
+.price-old { text-decoration:line-through; color:var(--muted); font-size:13px; }
+.price-save { color:#059669; font-weight:700; font-size:13px; }
+
+/* Short description / highlights */
+.desc {
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+  line-height:1.3;
+  max-height:3.6em;
+  overflow:hidden;
+}
+
+/* Badge like 'Flipkart Assured' or 'Bank Offer' */
+.badge {
+  display:inline-block;
+  padding:6px 8px;
+  border-radius:6px;
+  background:linear-gradient(180deg,#fff8e6,#fff2cc);
+  color:#b45309;
+  font-weight:700;
+  font-size:12px;
+  border:1px solid rgba(0,0,0,0.03);
+}
+
+/* CTA area on right/bottom */
+.actions {
+  display:flex;
+  gap:10px;
+  margin-top:8px;
+}
+
+/* Primary add-to-cart / buy button like Flipkart */
+.btn {
+  padding:10px 14px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn.buy {
+  background: var(--fk-blue);
+  color: white;
+  box-shadow: 0 8px 20px rgba(40,116,240,0.16);
+}
+.btn.wishlist {
+  background: transparent;
+  border:1px solid rgba(2,6,23,0.06);
+  color: #374151;
+}
+
+/* small button hover */
+.btn:hover { transform: translateY(-3px); }
+
+/* ===== ProductForm adapted to Flipkart theme ===== */
+.product-form {
+  background: #fff;
+  border-radius:12px;
+  padding:16px;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+/* fields */
+.product-form input, .product-form textarea {
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6eefc;
+  background:#fbfbfe;
+  font-size:14px;
+  flex:1 1 calc(50% - 10px);
+}
+
+/* full width */
+.product-form textarea { flex-basis:100%; min-height:80px; resize:vertical; }
+
+/* focus states */
+.product-form input:focus, .product-form textarea:focus {
+  outline:none;
+  border-color: var(--fk-blue);
+  box-shadow: 0 8px 18px rgba(40,116,240,0.06);
+  background:#fff;
+}
+
+/* submit button */
+.product-form .btn.primary {
+  background: var(--fk-yellow);
+  color: #111827;
+  font-weight:800;
+  box-shadow: 0 6px 16px rgba(255,206,0,0.12);
+  flex-basis:100%;
+  border-radius:8px;
+}
+
+/* small responsive */
+@media (max-width:720px) {
+  .card { flex-direction:column; align-items:center; text-align:center; }
+  .card .img-wrap { width:200px; height:200px; }
+  .card-body { align-items:center; }
+  .product-form input { flex-basis:100%; }
+}

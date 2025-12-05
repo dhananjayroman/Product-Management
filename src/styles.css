@@ -1,0 +1,46 @@
+/* Product Dashboard styles - clean, responsive */
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --danger:#ef4444;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:#0f172a}
+.app{max-width:1100px;margin:24px auto;padding:0 16px}
+.app-header{display:flex;flex-direction:column;align-items:center;margin-bottom:18px}
+.app-header h1{margin:0;font-size:22px}
+.sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+.main{display:flex;flex-direction:column;gap:18px}
+.controls{display:flex;flex-direction:column;gap:12px}
+.product-form{display:flex;flex-wrap:wrap;gap:8px;background:var(--card);padding:12px;border-radius:10px;box-shadow:0 4px 18px rgba(15,23,42,0.06)}
+.product-form input,.product-form textarea{padding:8px;border:1px solid #e6e9ef;border-radius:8px;min-width:160px}
+.product-form textarea{min-width:100%;min-height:56px;resize:vertical}
+.btn{padding:8px 12px;border-radius:8px;border:1px solid #e6e9ef;background:transparent;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border:none}
+.btn.danger{background:var(--danger);color:#fff;border:none}
+.searchbar{display:flex;gap:8px;align-items:center}
+.searchbar input{flex:1;padding:8px;border-radius:8px;border:1px solid #e6e9ef}
+.searchbar select{padding:8px;border-radius:8px;border:1px solid #e6e9ef}
+.grid{display:grid;grid-template-columns:repeat(1,1fr);gap:12px}
+.card{display:flex;gap:12px;background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 20px rgba(2,6,23,0.04);align-items:flex-start}
+.card img{width:120px;height:120px;object-fit:cover;border-radius:8px}
+.card-body{flex:1}
+.card-body h3{margin:0 0 6px 0;font-size:16px}
+.meta{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.price{font-weight:700;color:#059669}
+.cat{background:#eef2ff;padding:4px 8px;border-radius:999px;font-size:12px;color:var(--accent)}
+.desc{margin:0;color:var(--muted);font-size:14px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.center{text-align:center;color:var(--muted)}
+.footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+
+/* responsive */
+@media(min-width:700px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .product-form textarea{min-width:360px}
+}
